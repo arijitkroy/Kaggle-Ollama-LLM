@@ -96,8 +96,8 @@ ctx = min(WANT_CTX, trained[0]) if trained else WANT_CTX
 print("Model trained context:", trained, "-> using num_ctx =", ctx)
 
 open("/tmp/Modelfile", "w").write(f"FROM {BASE_MODEL}\nPARAMETER num_ctx {ctx}\n")
-run(["ollama", "create", "qwen3.8-uncensored-200k", "-f", "/tmp/Modelfile"])
-MODEL = "qwen3.8-uncensored-200k"   # everything below (preload, tests) now uses this
+run(["ollama", "create", "qwen3.8-200k", "-f", "/tmp/Modelfile"])
+MODEL = "qwen3.8-200k"   # everything below (preload, tests) now uses this
 print("Preloading model...")
 requests.post(f"http://{OLLAMA_HOST}/api/generate",
               json={"model": MODEL, "keep_alive": -1}, timeout=900)
