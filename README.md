@@ -1,4 +1,4 @@
-# Kaggle Local LLM
+# Kaggle Ollama LLM
 
 Run a large language model on Kaggle's GPU infrastructure, expose it through an Ollama-compatible API, and access it remotely with ngrok.
 
